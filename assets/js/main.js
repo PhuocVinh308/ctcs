@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (totalTimeEl) totalTimeEl.textContent = formatTime(totalDuration);
 
-  // Check if local MP3 is configured
+  // Check if local MP3 is configured and preload as Blob for instant, exact seeking on any server
   if (nativeAudio) {
     nativeAudio.preload = 'metadata';
     const onMp3Ready = () => {
@@ -108,6 +108,28 @@ document.addEventListener('DOMContentLoaded', () => {
     nativeAudio.addEventListener('error', () => {
       useNativeMp3 = false;
     });
+
+    if (window.fetch) {
+      fetch(customAudioSrc)
+        .then((res) => (res.ok ? res.blob() : null))
+        .then((blob) => {
+          if (!blob) return;
+          const wasPlaying = !nativeAudio.paused;
+          const savedTime = nativeAudio.currentTime || 0;
+          const blobUrl = URL.createObjectURL(blob);
+          nativeAudio.src = blobUrl;
+          nativeAudio.load();
+          nativeAudio.addEventListener(
+            'loadedmetadata',
+            () => {
+              if (savedTime > 0) nativeAudio.currentTime = savedTime;
+              if (wasPlaying) nativeAudio.play().catch(() => {});
+            },
+            { once: true }
+          );
+        })
+        .catch(() => {});
+    }
   }
 
   const renderTranscript = () => {
@@ -297,9 +319,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (nativeAudio) {
     nativeAudio.addEventListener('timeupdate', () => {
-      if (!useNativeMp3) return;
+      if (!useNativeMp3 || !isPlaying || nativeAudio.paused) return;
       elapsedSec = nativeAudio.currentTime;
-      // Sync current chapter label with MP3 playback position
+      // Sync current chapter label & Sa bàn phase with MP3 playback position
+      const prevChap = currentChapterIdx;
       const ratio = isFinite(nativeAudio.duration) && nativeAudio.duration > 0
         ? elapsedSec / nativeAudio.duration
         : elapsedSec / totalDuration;
@@ -312,6 +335,9 @@ document.addEventListener('DOMContentLoaded', () => {
           break;
         }
       }
+      if (currentChapterIdx !== prevChap && typeof window.__syncSabanPhase === 'function') {
+        window.__syncSabanPhase(currentChapterIdx);
+      }
       updatePlayerUI();
     });
     nativeAudio.addEventListener('ended', () => {
@@ -319,6 +345,9 @@ document.addEventListener('DOMContentLoaded', () => {
       isPlaying = false;
       elapsedSec = 0;
       currentChapterIdx = 0;
+      if (typeof window.__onAudioEnded === 'function') {
+        window.__onAudioEnded();
+      }
       updatePlayerUI();
     });
   }
@@ -662,6 +691,68 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let sabanIdx = 0;
   let sabanTimer = null;
+  const sabanStartTimes = [0, 18, 35, 53];
+  let sfxCtx = null;
+
+  const playBattleSfx = (phaseIdx) => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!sfxCtx) sfxCtx = new AudioCtx();
+      if (sfxCtx.state === 'suspended') sfxCtx.resume();
+      const now = sfxCtx.currentTime;
+
+      if (phaseIdx === 1) {
+        // Pothole jolt thud
+        const osc = sfxCtx.createOscillator();
+        const gain = sfxCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain).connect(sfxCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } else if (phaseIdx === 2) {
+        // 4-shot machine gun burst
+        for (let i = 0; i < 4; i++) {
+          const t = now + i * 0.11;
+          const bufSize = Math.floor(sfxCtx.sampleRate * 0.07);
+          const buf = sfxCtx.createBuffer(1, bufSize, sfxCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let j = 0; j < bufSize; j++) {
+            data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufSize * 0.35));
+          }
+          const src = sfxCtx.createBufferSource();
+          src.buffer = buf;
+          const filter = sfxCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1100;
+          const gain = sfxCtx.createGain();
+          gain.gain.setValueAtTime(0.14, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          src.connect(filter).connect(gain).connect(sfxCtx.destination);
+          src.start(t);
+        }
+      } else if (phaseIdx === 3) {
+        // Subtle bronze victory chord
+        [261.63, 329.63, 392.0].forEach((freq, idx) => {
+          const osc = sfxCtx.createOscillator();
+          const gain = sfxCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.05, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+          osc.connect(gain).connect(sfxCtx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + 0.95);
+        });
+      }
+    } catch {
+      // Ignore Web Audio restrictions
+    }
+  };
 
   const setPinPos = (el, coords) => {
     if (el && coords) {
@@ -670,9 +761,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const applySabanPhase = (idx) => {
+  const applySabanPhase = (idx, withSfx = false) => {
     sabanIdx = Math.max(0, Math.min(sabanPhases.length - 1, idx));
     const p = sabanPhases[sabanIdx];
+    if (withSfx) playBattleSfx(sabanIdx);
 
     if (sabanBadge) sabanBadge.textContent = p.badge;
     if (sabanTitle) sabanTitle.textContent = p.title;
@@ -756,43 +848,91 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sabanPlayLabel) sabanPlayLabel.textContent = '▶ Phát mô phỏng';
   };
 
+  window.__syncSabanPhase = (chapIdx) => {
+    if (chapIdx !== sabanIdx) {
+      applySabanPhase(chapIdx, true);
+    }
+  };
+
+  window.__onAudioEnded = () => {
+    stopSabanAuto();
+  };
+
   if (sabanPlayBtn) {
     sabanPlayBtn.addEventListener('click', () => {
-      if (sabanTimer) {
+      // If audio-synced simulation is currently playing, pause both
+      if (isPlaying || sabanTimer) {
         stopSabanAuto();
+        if (nativeAudio && isPlaying) {
+          nativeAudio.pause();
+          isPlaying = false;
+          updatePlayerUI();
+        }
         return;
       }
+
+      // Start from Phase 0 if at the end
       if (sabanIdx >= sabanPhases.length - 1) {
-        applySabanPhase(0);
-      } else {
-        applySabanPhase(sabanIdx + 1);
+        applySabanPhase(0, false);
+        currentChapterIdx = 0;
       }
-      if (sabanPlayLabel) sabanPlayLabel.textContent = '⏸ Tạm dừng';
-      sabanTimer = setInterval(() => {
-        if (sabanIdx >= sabanPhases.length - 1) {
-          stopSabanAuto();
-        } else {
-          applySabanPhase(sabanIdx + 1);
+
+      // Play real Vietnamese audio and let timeupdate drive the phases
+      if (nativeAudio) {
+        useNativeMp3 = true;
+        nativeAudio.playbackRate = playbackRate;
+        nativeAudio.currentTime = sabanStartTimes[sabanIdx] || 0;
+        const playPromise = nativeAudio.play();
+        isPlaying = true;
+        updatePlayerUI();
+        if (sabanPlayLabel) sabanPlayLabel.textContent = '⏸ Tạm dừng';
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            // Fallback to timer if browser blocks audio
+            isPlaying = false;
+            updatePlayerUI();
+            sabanTimer = setInterval(() => {
+              if (sabanIdx >= sabanPhases.length - 1) {
+                stopSabanAuto();
+              } else {
+                applySabanPhase(sabanIdx + 1, true);
+              }
+            }, 2800);
+          });
         }
-      }, 2800);
+      }
     });
   }
 
   if (sabanResetBtn) {
     sabanResetBtn.addEventListener('click', () => {
       stopSabanAuto();
-      applySabanPhase(0);
+      if (nativeAudio) {
+        nativeAudio.pause();
+        nativeAudio.currentTime = 0;
+      }
+      isPlaying = false;
+      elapsedSec = 0;
+      currentChapterIdx = 0;
+      updatePlayerUI();
+      applySabanPhase(0, false);
     });
   }
 
   sabanPhaseBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      stopSabanAuto();
-      applySabanPhase(Number(btn.getAttribute('data-saban-phase')));
+      const targetIdx = Number(btn.getAttribute('data-saban-phase'));
+      applySabanPhase(targetIdx, true);
+      if (nativeAudio) {
+        nativeAudio.currentTime = sabanStartTimes[targetIdx] || 0;
+        elapsedSec = nativeAudio.currentTime;
+        currentChapterIdx = targetIdx;
+        updatePlayerUI();
+      }
     });
   });
 
-  if (pinXe1) applySabanPhase(0);
+  if (pinXe1) applySabanPhase(0, false);
 
   // 9. Interactive History Quiz (Trắc nghiệm Lịch sử Cái Sơn)
   const quizData = [
