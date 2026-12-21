@@ -151,6 +151,7 @@
     <div class="max-w-4xl mx-auto">
       <div
         id="audio-player-card"
+        data-audio-src="assets/audio/thuyet-minh.mp3"
         data-aos="fade-up"
         class="rounded-2xl bg-[#1A2E26] border border-[#D4AF37]/40 shadow-2xl shadow-[#1A2E26]/30 p-5 sm:p-6 text-[#F5F0E1]"
       >
@@ -234,7 +235,7 @@
             </a>
           </div>
         </div>
-        <div id="bgm-player-wrap" class="hidden mt-3 w-full max-w-md mx-auto rounded-xl overflow-hidden border border-[#D4AF37]/30 bg-black aspect-video max-h-48 shadow-lg"></div>
+        <div id="bgm-player-wrap" style="position:fixed;left:-9999px;top:-9999px;width:200px;height:200px;opacity:0;pointer-events:none;" aria-hidden="true"></div>
 
         <!-- Expandable Transcript Drawer -->
         <div id="transcript-box" class="hidden mt-4 pt-4 border-t border-white/10">

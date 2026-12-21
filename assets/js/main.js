@@ -93,15 +93,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Check if local MP3 is configured
   if (nativeAudio) {
-    nativeAudio.addEventListener('canplaythrough', () => {
+    nativeAudio.preload = 'metadata';
+    const onMp3Ready = () => {
       useNativeMp3 = true;
-      if (totalTimeEl && isFinite(nativeAudio.duration)) {
+      if (totalTimeEl && isFinite(nativeAudio.duration) && nativeAudio.duration > 0) {
         totalTimeEl.textContent = formatTime(nativeAudio.duration);
       }
       if (statusNote) {
-        statusNote.textContent = 'Đang dùng tệp âm thanh thuyết minh chất lượng cao.';
+        statusNote.textContent = 'Sẵn sàng phát giọng đọc thuyết minh tiếng Việt.';
       }
-    });
+    };
+    nativeAudio.addEventListener('loadedmetadata', onMp3Ready);
+    nativeAudio.addEventListener('canplaythrough', onMp3Ready);
     nativeAudio.addEventListener('error', () => {
       useNativeMp3 = false;
     });
@@ -296,12 +299,26 @@ document.addEventListener('DOMContentLoaded', () => {
     nativeAudio.addEventListener('timeupdate', () => {
       if (!useNativeMp3) return;
       elapsedSec = nativeAudio.currentTime;
+      // Sync current chapter label with MP3 playback position
+      const ratio = isFinite(nativeAudio.duration) && nativeAudio.duration > 0
+        ? elapsedSec / nativeAudio.duration
+        : elapsedSec / totalDuration;
+      const scaledSec = ratio * totalDuration;
+      let acc = 0;
+      for (let i = 0; i < audioChapters.length; i++) {
+        acc += audioChapters[i].durationSec;
+        if (scaledSec <= acc) {
+          currentChapterIdx = i;
+          break;
+        }
+      }
       updatePlayerUI();
     });
     nativeAudio.addEventListener('ended', () => {
       if (!useNativeMp3) return;
       isPlaying = false;
       elapsedSec = 0;
+      currentChapterIdx = 0;
       updatePlayerUI();
     });
   }
@@ -315,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3b. YouTube Background Music Toggle (IjCtXKOOkn4)
+  // 3b. YouTube Background Music Toggle (IjCtXKOOkn4 - plays cleanly as audio)
   const bgmBtn = document.getElementById('bgm-toggle-btn');
   const bgmWrap = document.getElementById('bgm-player-wrap');
   let bgmActive = false;
@@ -323,12 +340,10 @@ document.addEventListener('DOMContentLoaded', () => {
     bgmBtn.addEventListener('click', () => {
       bgmActive = !bgmActive;
       if (bgmActive) {
-        bgmWrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/IjCtXKOOkn4?autoplay=1&loop=1&playlist=IjCtXKOOkn4&rel=0" title="Nhạc nền cách mạng" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-        bgmWrap.classList.remove('hidden');
-        bgmBtn.textContent = '⏸ Tắt nhạc nền';
+        bgmWrap.innerHTML = `<iframe width="200" height="200" src="https://www.youtube.com/embed/IjCtXKOOkn4?autoplay=1&loop=1&playlist=IjCtXKOOkn4&rel=0" title="Nhạc nền cách mạng" allow="autoplay; encrypted-media"></iframe>`;
+        bgmBtn.textContent = '⏸ Tắt nhạc nền · Đang phát';
       } else {
         bgmWrap.innerHTML = '';
-        bgmWrap.classList.add('hidden');
         bgmBtn.textContent = '▶ Bật nhạc nền';
       }
     });
