@@ -1,29 +1,62 @@
 /* Heritage Paper Texture & Custom Museum Styling */
 :root {
   --moss-dark: #1A2E26;
+  --moss-deep: #13221C;
   --moss-text: #1F352B;
   --ivory: #F7F3E9;
   --ivory-card: #FBF8F1;
   --gold: #D4AF37;
   --gold-muted: #C9A255;
+  --gold-hairline: rgba(212, 175, 55, 0.35);
   --charcoal: #2C2C2C;
   --cream: #F5F0E1;
+  --shadow-museum: 0 14px 34px -10px rgba(26, 46, 38, 0.2), 0 4px 12px -4px rgba(26, 46, 38, 0.08);
+  --shadow-museum-hover: 0 22px 44px -12px rgba(26, 46, 38, 0.28), 0 8px 18px -6px rgba(212, 175, 55, 0.16);
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--ivory);
   color: var(--charcoal);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle aged-paper grain overlay without external image requests */
+body {
+  overflow-x: clip;
+}
+
+/* Accessible Gold Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Subtle aged-paper parchment wash & grain overlay without external image requests */
 .paper-bg {
   background-color: var(--ivory);
   background-image:
-    radial-gradient(rgba(201, 162, 85, 0.06) 1px, transparent 0),
-    radial-gradient(rgba(26, 46, 38, 0.03) 1px, transparent 0);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(26, 46, 38, 0.04) 0%, transparent 60%),
+    radial-gradient(rgba(201, 162, 85, 0.07) 0.85px, transparent 0),
+    radial-gradient(rgba(26, 46, 38, 0.035) 0.75px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 22px 22px, 16px 16px;
+  background-position: 0 0, 0 0, 0 0, 9px 9px;
+}
+
+/* Hero Museum Typography & CTA Polish */
+#hero h1 {
+  text-shadow: 0 2px 18px rgba(13, 23, 19, 0.55);
+}
+
+#hero a,
+#hero button {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+#hero a:hover,
+#hero button:hover {
+  transform: translateY(-1px);
 }
 
 /* Đông Sơn Bronze Drum Watermark */
@@ -32,6 +65,8 @@ html {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
 }
 
 /* Custom Bronze Scrollbar */
@@ -47,6 +82,46 @@ html {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--moss-dark);
+}
+
+/* Dark Scrollbar inside Tribute List */
+#tribute-list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-muted) rgba(19, 34, 28, 0.8);
+}
+#tribute-list::-webkit-scrollbar {
+  width: 6px;
+}
+#tribute-list::-webkit-scrollbar-track {
+  background: rgba(19, 34, 28, 0.8);
+  border-radius: 4px;
+}
+#tribute-list::-webkit-scrollbar-thumb {
+  background: var(--gold-muted);
+  border-radius: 4px;
+}
+#tribute-list::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Glassmorphic Audio Player Card */
+#audio-player-card {
+  background: linear-gradient(145deg, rgba(26, 46, 38, 0.94) 0%, rgba(19, 34, 28, 0.96) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 24px 48px -12px rgba(13, 23, 19, 0.45),
+    inset 0 1px 0 rgba(212, 175, 55, 0.22);
+}
+
+#audio-play-btn {
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#audio-play-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 /* Audio Equalizer Bars */
@@ -92,6 +167,10 @@ input[type="range"].audio-range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 9999px;
   background: rgba(245, 240, 225, 0.18);
+  transition: background-color 0.2s ease;
+}
+input[type="range"].audio-range:hover::-webkit-slider-runnable-track {
+  background: rgba(245, 240, 225, 0.28);
 }
 input[type="range"].audio-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -103,6 +182,12 @@ input[type="range"].audio-range::-webkit-slider-thumb {
   border: 2px solid var(--moss-dark);
   margin-top: -4px;
   box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+input[type="range"].audio-range:hover::-webkit-slider-thumb,
+input[type="range"].audio-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.38);
 }
 input[type="range"].audio-range::-moz-range-track {
   height: 6px;
@@ -115,6 +200,64 @@ input[type="range"].audio-range::-moz-range-thumb {
   border-radius: 9999px;
   background: var(--gold);
   border: 2px solid var(--moss-dark);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+input[type="range"].audio-range:hover::-moz-range-thumb,
+input[type="range"].audio-range:focus-visible::-moz-range-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.38);
+}
+
+/* Museum-Grade Cards & Hairline Borders (Timeline, Artifacts, Quiz, Tribute) */
+#timeline article .overflow-hidden {
+  box-shadow: var(--shadow-museum);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+#timeline article .overflow-hidden:hover {
+  box-shadow: var(--shadow-museum-hover);
+}
+
+#artifacts [data-lightbox-src],
+#artifacts .grid > div.bg-ivory-card {
+  box-shadow: 0 8px 24px -8px rgba(26, 46, 38, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+#artifacts [data-lightbox-src]:hover,
+#artifacts .grid > div.bg-ivory-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-museum-hover);
+  border-color: rgba(212, 175, 55, 0.65);
+}
+
+#quiz-tribute .bg-ivory-card {
+  box-shadow: var(--shadow-museum), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+#quiz-options button {
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#quiz-options button:not(:disabled):hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(26, 46, 38, 0.08);
+}
+
+#tribute-form input,
+#tribute-form textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#tribute-form input:focus,
+#tribute-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+/* Mobile Quick-Bar Glassmorphic Polish */
+#mobile-quick-bar > div {
+  box-shadow: 0 16px 36px rgba(13, 23, 19, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.25);
 }
 
 /* Tactical Sand-Table (Sa bàn) CGI Animations */
@@ -123,12 +266,13 @@ input[type="range"].audio-range::-moz-range-thumb {
 }
 
 .sa-ban-board {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease, border-color 0.4s ease;
   transform-style: preserve-3d;
 }
 
 .sa-ban-board.is-3d {
   transform: rotateX(18deg) scale(0.97);
+  border-bottom: 4px solid rgba(212, 175, 55, 0.45);
   box-shadow: 0 28px 50px rgba(0, 0, 0, 0.55);
 }
 
@@ -138,8 +282,18 @@ input[type="range"].audio-range::-moz-range-thumb {
   cursor: pointer;
 }
 
+.sa-ban-pin:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
 .sa-ban-board.is-3d .sa-ban-pin {
   transform: translate(-50%, -50%) rotateX(-18deg) scale(1.04);
+}
+
+#saban-intel-card {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.28);
 }
 
 /* Convoy driving bounce & pothole jolt */
@@ -201,6 +355,14 @@ input[type="range"].audio-range::-moz-range-thumb {
   animation: dashFlow 0.8s linear infinite;
 }
 
+/* Mobile Readability Refinements (390px) */
+@media (max-width: 639px) {
+  #tribute-form input,
+  #tribute-form textarea {
+    font-size: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -214,5 +376,15 @@ input[type="range"].audio-range::-moz-range-thumb {
   .is-driving {
     animation: none !important;
   }
+  #hero a,
+  #hero button,
+  #audio-play-btn,
+  #timeline article .overflow-hidden,
+  #artifacts [data-lightbox-src],
+  #artifacts .grid > div.bg-ivory-card,
+  #quiz-options button,
+  .sa-ban-board,
+  .sa-ban-pin {
+    transition: none !important;
+  }
 }
-

@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxClose = document.getElementById('lightbox-close');
 
   document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
+    const openLightbox = () => {
       if (!lightbox) return;
       lightboxImg.src = trigger.getAttribute('data-lightbox-src');
       lightboxTitle.textContent = trigger.getAttribute('data-lightbox-title') || '';
@@ -413,6 +413,13 @@ document.addEventListener('DOMContentLoaded', () => {
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
       document.body.style.overflow = 'hidden';
+    };
+    trigger.addEventListener('click', openLightbox);
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox();
+      }
     });
   });
 
@@ -706,13 +713,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.querySelectorAll('[data-unit-info]').forEach((pin) => {
-    pin.addEventListener('click', () => {
+    const showIntel = () => {
       const key = pin.getAttribute('data-unit-info');
       const info = unitIntelData[key];
       if (!info || !intelCard) return;
       intelTitle.textContent = info.title;
       intelBody.textContent = info.body;
       intelCard.classList.remove('hidden');
+    };
+    pin.addEventListener('click', showIntel);
+    pin.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        showIntel();
+      }
     });
   });
   if (intelClose && intelCard) {
@@ -818,8 +832,9 @@ document.addEventListener('DOMContentLoaded', () => {
     qOptions.innerHTML = item.options
       .map(
         (opt, i) => `
-        <button type="button" data-q-opt="${i}" class="w-full text-left px-4 py-2.5 rounded-lg border border-ivory-border bg-white hover:border-[#D4AF37] text-sm font-medium text-charcoal transition">
-          ${String.fromCharCode(65 + i)}. ${opt}
+        <button type="button" data-q-opt="${i}" class="w-full min-h-[44px] flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg border border-ivory-border bg-white hover:border-[#D4AF37] text-sm font-medium text-charcoal transition">
+          <span class="w-7 h-7 rounded-md shrink-0 bg-[#F7F3E9] border border-ivory-border flex items-center justify-center text-xs font-bold text-moss-text">${String.fromCharCode(65 + i)}</span>
+          <span>${opt}</span>
         </button>
       `
       )
@@ -836,12 +851,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         qOptions.querySelectorAll('[data-q-opt]').forEach((b) => {
           const idx = Number(b.getAttribute('data-q-opt'));
+          const badge = b.querySelector('span:first-child');
           if (idx === item.answer) {
-            b.className = 'w-full text-left px-4 py-2.5 rounded-lg border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-sm font-semibold';
+            b.className = 'w-full min-h-[44px] flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-sm font-semibold';
+            if (badge) badge.className = 'w-7 h-7 rounded-md shrink-0 bg-emerald-600 text-white flex items-center justify-center text-xs font-bold';
           } else if (idx === chosen && !isCorrect) {
-            b.className = 'w-full text-left px-4 py-2.5 rounded-lg border-2 border-red-500 bg-red-50 text-red-900 text-sm font-medium';
+            b.className = 'w-full min-h-[44px] flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg border-2 border-red-500 bg-red-50 text-red-900 text-sm font-medium';
+            if (badge) badge.className = 'w-7 h-7 rounded-md shrink-0 bg-red-500 text-white flex items-center justify-center text-xs font-bold';
           } else {
-            b.className = 'w-full text-left px-4 py-2.5 rounded-lg border border-ivory-border bg-white/60 text-charcoal/50 text-sm';
+            b.className = 'w-full min-h-[44px] flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg border border-ivory-border bg-white/60 text-charcoal/50 text-sm';
+            if (badge) badge.className = 'w-7 h-7 rounded-md shrink-0 bg-[#F7F3E9]/60 border border-ivory-border text-charcoal/40 flex items-center justify-center text-xs font-bold';
           }
         });
 
