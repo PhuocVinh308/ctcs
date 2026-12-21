@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bgmBtn.addEventListener('click', () => {
       bgmActive = !bgmActive;
       if (bgmActive) {
-        bgmWrap.innerHTML = `<iframe width="200" height="200" src="https://www.youtube.com/embed/IjCtXKOOkn4?autoplay=1&loop=1&playlist=IjCtXKOOkn4&rel=0" title="Nhạc nền cách mạng" allow="autoplay; encrypted-media"></iframe>`;
+        bgmWrap.innerHTML = `<iframe width="200" height="200" src="https://www.youtube.com/embed/IjCtXKOOkn4?autoplay=1&loop=1&playlist=IjCtXKOOkn4&rel=0" title="Nhạc nền cách mạng" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media"></iframe>`;
         bgmBtn.textContent = '⏸ Tắt nhạc nền · Đang phát';
       } else {
         bgmWrap.innerHTML = '';
