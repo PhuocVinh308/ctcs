@@ -36,22 +36,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const audioChapters = [
     {
       title: 'Phần 1: Bối cảnh Khu trù mật Cái Sơn',
-      durationSec: 22,
+      durationSec: 18,
       text: 'Giai đoạn 1954 đến 1960, chính quyền Ngô Đình Diệm thực hiện chính sách tố cộng, diệt cộng khốc liệt và chọn Vĩnh Long để xây dựng thí điểm khu trù mật kiểu mẫu Cái Sơn dọc Lộ 16, thuộc xã Song Phú, tỉnh Vĩnh Long, nhằm gom dân và cô lập lực lượng cách mạng.',
     },
     {
       title: 'Phần 2: Trận địa mai phục bên Cống Cây Sao',
-      durationSec: 24,
+      durationSec: 17,
       text: 'Thực hiện chủ trương diệt ác, phá kìm của Tỉnh ủy Vĩnh Long, ngày 16 tháng 6 năm 1960, Đại đội 256 thuộc Tiểu đoàn Lý Thường Kiệt phối hợp cùng du kích xã Song Phú bí mật bố trí trận địa tại khu vực cống Cây Sao, kiên cường bám trụ từ sáng đến chiều.',
     },
     {
       title: 'Phần 3: Tiếng súng quyết chiến chiều 16/6/1960',
-      durationSec: 24,
+      durationSec: 18,
       text: 'Chiều 16 tháng 6 năm 1960, đoàn xe của Tỉnh trưởng Khưu Văn Ba lọt vào trận địa mai phục. Khi xe đi đầu sụp ổ gà gần cống Cây Sao, tổ trung liên nổ súng chính xác, các mũi chặn viện khóa chặt chi viện, tiêu diệt tại chỗ tên tỉnh trưởng đầu tiên ở miền Nam.',
     },
     {
       title: 'Phần 4: Ý nghĩa lịch sử & Tiền đề Đồng Khởi',
-      durationSec: 20,
+      durationSec: 15,
       text: 'Chiến thắng Cái Sơn làm phá sản mô hình khu trù mật kiểu mẫu của địch, đánh dấu bước chuyển mình từ đấu tranh chính trị sang kết hợp quân sự, chính trị, binh vận, tạo đà cho phong trào Đồng Khởi tháng 9 năm 1960 tại Vĩnh Long.',
     },
   ];
