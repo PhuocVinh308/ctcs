@@ -65,9 +65,7 @@
   <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-gradient-to-b from-[#1A2E26]/80 to-transparent">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#hero" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-full border border-[#D4AF37]/70 bg-[#1A2E26] flex items-center justify-center text-[#D4AF37] font-serif font-bold text-sm shadow-sm">
-          CS
-        </span>
+        <img src="assets/images/logo-doan.svg" alt="Huy hiệu Đoàn TNCS Hồ Chí Minh" class="w-9 h-9 shrink-0 drop-shadow" />
         <div class="leading-tight">
           <span class="block text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">Di tích số</span>
           <span class="block text-sm font-serif font-semibold text-[#F5F0E1] group-hover:text-[#D4AF37] transition">Chiến thắng Cái Sơn</span>
@@ -75,7 +73,6 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#F5F0E1]/90">
-        <a href="#audio-guide" class="hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded px-1 py-0.5 transition">Thuyết minh</a>
         <a href="#timeline" class="hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded px-1 py-0.5 transition">Dòng thời gian</a>
         <a href="#sa-ban" class="hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded px-1 py-0.5 transition">Sa bàn 3D</a>
         <a href="#artifacts" class="hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded px-1 py-0.5 transition">Hiện vật &amp; 360°</a>
@@ -85,10 +82,9 @@
         </button>
       </nav>
 
-      <!-- Mobile quick audio jump -->
-      <a href="#audio-guide" class="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] text-xs font-semibold">
-        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/></svg>
-        Nghe audio
+      <!-- Mobile quick Sa bàn jump -->
+      <a href="#sa-ban" class="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] text-xs font-semibold">
+        <span>Sa bàn 3D</span>
       </a>
     </div>
   </header>
@@ -869,16 +865,22 @@
     <div class="max-w-6xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10 items-center">
 
-        <!-- Location & Info -->
-        <div class="md:col-span-5 space-y-3">
-          <span class="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">Di tích Lịch sử Cách mạng</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#F5F0E1]">Chiến thắng Cái Sơn</h2>
-          <p class="text-sm text-[#F5F0E1]/80 leading-relaxed">
-            <strong>Địa điểm:</strong> Khu vực cống Cây Sao (Đường tỉnh 905), xã Song Phú, tỉnh Vĩnh Long.
+        <!-- Location & Info with Đoàn TNCS Hồ Chí Minh Logo -->
+        <div class="md:col-span-5 space-y-4">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">Di tích Lịch sử Cách mạng</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#F5F0E1] mt-1">Chiến thắng Cái Sơn</h2>
+          </div>
+          <p class="text-sm text-[#F5F0E1]/85 leading-relaxed">
+            <strong>Địa điểm:</strong> Khu vực Cống Cây Sao (Đường tỉnh 905), xã Song Phú, tỉnh Vĩnh Long.
           </p>
-          <p class="text-sm text-[#F5F0E1]/80 leading-relaxed">
-            <strong>Đơn vị thực hiện số hóa:</strong> Công trình thanh niên — Đoàn Thanh niên xã Song Phú, tỉnh Vĩnh Long.
-          </p>
+          <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#13221C] border border-[#D4AF37]/30">
+            <img src="assets/images/logo-doan.svg" alt="Huy hiệu Đoàn TNCS Hồ Chí Minh" class="w-12 h-12 shrink-0 drop-shadow" />
+            <div class="text-xs sm:text-sm leading-snug">
+              <span class="block text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold">Công trình Thanh niên Số hóa</span>
+              <span class="block text-[#F5F0E1] font-medium mt-0.5">Đoàn TNCS Hồ Chí Minh xã Song Phú, tỉnh Vĩnh Long</span>
+            </div>
+          </div>
         </div>
 
         <!-- Quick Actions -->
@@ -909,7 +911,7 @@
         <div class="md:col-span-3 flex flex-col items-center md:items-end">
           <div class="p-3.5 rounded-xl bg-[#F7F3E9] text-[#1A2E26] border-2 border-[#D4AF37]/50 shadow-lg text-center">
             <canvas id="share-qr-canvas" class="mx-auto block rounded"></canvas>
-            <p id="share-qr-url" class="text-[10px] font-mono text-[#1F352B]/80 mt-2 max-w-[144px] truncate"></p>
+            <p id="share-qr-url" class="text-[10px] font-mono text-[#1F352B]/85 mt-2 max-w-[168px] break-all leading-tight"></p>
             <button
               id="qr-download-btn"
               type="button"
@@ -992,9 +994,9 @@
   <!-- MOBILE STICKY QUICK-BAR (1-Thumb Navigation on 4G/QR) -->
   <nav id="mobile-quick-bar" aria-label="Điều hướng nhanh trên di động" class="md:hidden fixed bottom-3 inset-x-3 z-40 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-[#1A2E26]/95 backdrop-blur-md border border-[#D4AF37]/45 rounded-2xl shadow-2xl px-2 py-1.5 grid grid-cols-4 gap-1 text-[11px] font-semibold text-[#F5F0E1]">
-      <a href="#audio-guide" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
-        <span class="text-sm leading-none mb-1">🎧</span>
-        <span>Nghe</span>
+      <a href="#timeline" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
+        <span class="text-sm leading-none mb-1">📜</span>
+        <span>Lịch sử</span>
       </a>
       <a href="#sa-ban" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
         <span class="text-sm leading-none mb-1">🗺️</span>

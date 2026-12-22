@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Huy hiệu Đoàn TNCS Hồ Chí Minh">
+  <defs>
+    <linearGradient id="doanGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6D365" />
+      <stop offset="100%" stop-color="#C9A255" />
+    </linearGradient>
+    <linearGradient id="doanGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B8A42" />
+      <stop offset="100%" stop-color="#065F2D" />
+    </linearGradient>
+  </defs>
+  <!-- Outer gold ring -->
+  <circle cx="60" cy="60" r="57" fill="url(#doanGold)" />
+  <circle cx="60" cy="60" r="52" fill="url(#doanGreen)" />
+  <!-- Golden inner arc / stylized wings -->
+  <path d="M22 68 C26 48, 42 36, 60 36 C78 36, 94 48, 98 68 C86 60, 74 56, 60 56 C46 56, 34 60, 22 68 Z" fill="#0D6E36" stroke="url(#doanGold)" stroke-width="2" />
+  <!-- Waving Red Flag with Golden Star -->
+  <path d="M36 28 C48 22, 72 22, 86 28 L82 64 C68 58, 48 58, 36 64 Z" fill="#DA251D" stroke="url(#doanGold)" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="60,32 63.2,41.2 73,41.2 65.1,46.9 68.1,56.2 60,50.5 51.9,56.2 54.9,46.9 47,41.2 56.8,41.2" fill="#FFDE00" />
+  <!-- Bottom Ribbon Scroll -->
+  <path d="M24 72 C38 82, 82 82, 96 72 L92 86 C78 96, 42 96, 28 86 Z" fill="url(#doanGold)" />
+  <path d="M32 76 C44 83, 76 83, 88 76" fill="none" stroke="#065F2D" stroke-width="2.5" stroke-linecap="round" />
+</svg>
