@@ -65,7 +65,7 @@
   <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-gradient-to-b from-[#1A2E26]/80 to-transparent">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#hero" class="flex items-center gap-2.5 group">
-        <img src="assets/images/logo-doan.svg" alt="Huy hiệu Đoàn TNCS Hồ Chí Minh" class="w-9 h-9 shrink-0 drop-shadow" />
+        <img src="assets/images/logo-doan.png" alt="Huy hiệu Đoàn TNCS Hồ Chí Minh" class="w-9 h-9 shrink-0 object-contain drop-shadow" />
         <div class="leading-tight">
           <span class="block text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">Di tích số</span>
           <span class="block text-sm font-serif font-semibold text-[#F5F0E1] group-hover:text-[#D4AF37] transition">Chiến thắng Cái Sơn</span>
@@ -866,7 +866,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10 items-center">
 
         <!-- Location & Info with Đoàn TNCS Hồ Chí Minh Logo -->
-        <div class="md:col-span-5 space-y-4">
+        <div class="md:col-span-7 space-y-4">
           <div>
             <span class="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">Di tích Lịch sử Cách mạng</span>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#F5F0E1] mt-1">Chiến thắng Cái Sơn</h2>
@@ -874,8 +874,8 @@
           <p class="text-sm text-[#F5F0E1]/85 leading-relaxed">
             <strong>Địa điểm:</strong> Khu vực Cống Cây Sao (Đường tỉnh 905), xã Song Phú, tỉnh Vĩnh Long.
           </p>
-          <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#13221C] border border-[#D4AF37]/30">
-            <img src="assets/images/logo-doan.svg" alt="Huy hiệu Đoàn TNCS Hồ Chí Minh" class="w-12 h-12 shrink-0 drop-shadow" />
+          <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#13221C] border border-[#D4AF37]/30 max-w-xl">
+            <img src="assets/images/logo-doan.png" alt="Huy hiệu Đoàn TNCS Hồ Chí Minh" class="w-12 h-12 shrink-0 object-contain drop-shadow" />
             <div class="text-xs sm:text-sm leading-snug">
               <span class="block text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold">Công trình Thanh niên Số hóa</span>
               <span class="block text-[#F5F0E1] font-medium mt-0.5">Đoàn TNCS Hồ Chí Minh xã Song Phú, tỉnh Vĩnh Long</span>
@@ -884,10 +884,10 @@
         </div>
 
         <!-- Quick Actions -->
-        <div class="md:col-span-4 space-y-3">
+        <div class="md:col-span-5 space-y-3 md:justify-self-end">
           <h3 class="font-serif text-lg font-semibold text-[#D4AF37]">Hướng dẫn &amp; Chia sẻ</h3>
-          <p class="text-xs text-[#F5F0E1]/75 leading-relaxed">
-            Quét mã QR bên cạnh hoặc sao chép liên kết để chia sẻ trang di tích số đến bạn bè và du khách.
+          <p class="text-xs text-[#F5F0E1]/75 leading-relaxed max-w-sm">
+            Xem bản đồ chỉ đường tới khu di tích hoặc sao chép liên kết để chia sẻ trang di tích số đến bạn bè và du khách.
           </p>
           <div class="flex flex-wrap gap-2.5 pt-1">
             <button
@@ -907,19 +907,11 @@
           </div>
         </div>
 
-        <!-- Dynamic QR Code Card -->
-        <div class="md:col-span-3 flex flex-col items-center md:items-end">
-          <div class="p-3.5 rounded-xl bg-[#F7F3E9] text-[#1A2E26] border-2 border-[#D4AF37]/50 shadow-lg text-center">
-            <canvas id="share-qr-canvas" class="mx-auto block rounded"></canvas>
-            <p id="share-qr-url" class="text-[10px] font-mono text-[#1F352B]/85 mt-2 max-w-[168px] break-all leading-tight"></p>
-            <button
-              id="qr-download-btn"
-              type="button"
-              class="mt-2 w-full py-1.5 px-2.5 rounded-md bg-[#1A2E26] hover:bg-[#1F352B] text-[#D4AF37] text-[11px] font-semibold transition"
-            >
-              Tải mã QR (PNG)
-            </button>
-          </div>
+        <!-- Dynamic QR Code Card (Hidden) -->
+        <div class="hidden">
+          <canvas id="share-qr-canvas"></canvas>
+          <p id="share-qr-url"></p>
+          <button id="qr-download-btn" type="button"></button>
         </div>
       </div>
 
